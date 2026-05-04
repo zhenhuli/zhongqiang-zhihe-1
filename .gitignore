@@ -30,7 +30,20 @@ yarn-error.log*
 
 # vercel
 .vercel
-
+.history
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# backend
+/backend/dist
+/backend/node_modules
+/backend/uploads
+/backend/.env
+
+# frontend
+/frontend/.next
+/frontend/out
+/frontend/node_modules
+/frontend/.env
+
