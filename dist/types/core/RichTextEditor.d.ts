@@ -1,12 +1,13 @@
 import { Toolbar } from './Toolbar';
-import type { EditorOptions } from '../types';
-export declare class RichTextEditor {
+import type { EditorOptions, ToolbarButtonConfig, Command, Plugin, RichTextEditorApi, PluginEvent } from '../types';
+export declare class RichTextEditor implements RichTextEditorApi {
     private outerContainer;
     private container;
     private editableElement;
     private options;
     private commandManager;
     private selectionManager;
+    private pluginManager;
     private toolbar;
     private isInitialized;
     private isDestroyed;
@@ -41,6 +42,14 @@ export declare class RichTextEditor {
     getEditableElement(): HTMLElement;
     getContainerElement(): HTMLElement;
     getToolbar(): Toolbar | null;
+    addToolbarButton(config: ToolbarButtonConfig): void;
+    addCommand(name: string, command: Command): void;
+    on(event: PluginEvent, callback: (...args: unknown[]) => void): void;
+    off(event: PluginEvent, callback: (...args: unknown[]) => void): void;
+    installPlugin(plugin: Plugin): void;
+    uninstallPlugin(pluginName: string): void;
+    getPlugins(): Plugin[];
+    getPlugin(name: string): Plugin | undefined;
     destroy(): void;
     isEditorDestroyed(): boolean;
 }

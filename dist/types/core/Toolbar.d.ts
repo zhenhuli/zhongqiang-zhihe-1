@@ -16,6 +16,7 @@ export declare class Toolbar {
     private handleButtonClick;
     setActiveButton(name: string, active: boolean): void;
     setButtonDisabled(name: string, disabled: boolean): void;
+    addButton(config: ToolbarButtonConfig): void;
     getElement(): HTMLElement;
     destroy(): void;
 }

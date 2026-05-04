@@ -2,6 +2,7 @@ export { RichTextEditor } from './core/RichTextEditor';
 export { CommandManager } from './core/CommandManager';
 export { SelectionManager } from './core/SelectionManager';
 export { Toolbar, DEFAULT_TOOLBAR_BUTTONS } from './core/Toolbar';
+export { PluginManager } from './core/PluginManager';
 
 export { BaseCommand } from './commands/BaseCommand';
 export {
@@ -25,6 +26,14 @@ export {
   AlignJustifyCommand
 } from './commands/AlignCommands';
 export {
+  HeadingCommand,
+  ParagraphCommand,
+  BlockquoteCommand,
+  CodeCommand,
+  HorizontalRuleCommand,
+  FormatBlockCommand
+} from './commands/BlockCommands';
+export {
   FontSizeCommand,
   FontColorCommand,
   BackgroundColorCommand,
@@ -34,6 +43,11 @@ export {
   ClearFormatCommand
 } from './commands/StyleCommands';
 
+export {
+  FontColorPlugin,
+  createFontColorPlugin
+} from './plugins/FontColorPlugin';
+
 export type {
   EditorOptions,
   ToolbarConfig,
@@ -41,7 +55,10 @@ export type {
   Command,
   EditorState,
   SelectionRange,
-  ToolbarButtonConfig
+  ToolbarButtonConfig,
+  Plugin,
+  RichTextEditorApi,
+  PluginEvent
 } from './types';
 
 import './styles/index.css';

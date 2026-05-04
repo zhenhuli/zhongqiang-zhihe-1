@@ -55,6 +55,16 @@
       border-bottom: 1px solid #e0e0e0;
     }
 
+    .demo-section-subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background-color: #f5f9ff;
+      border-left: 3px solid #1976d2;
+      border-radius: 4px;
+    }
+
     .editor-wrapper {
       margin-bottom: 20px;
     }
@@ -93,6 +103,16 @@
 
     .control-btn.primary:hover {
       background-color: #1565c0;
+    }
+
+    .control-btn.success {
+      background-color: #4caf50;
+      border-color: #4caf50;
+      color: #fff;
+    }
+
+    .control-btn.success:hover {
+      background-color: #388e3c;
     }
 
     .content-preview {
@@ -150,6 +170,23 @@
       color: #666;
     }
 
+    .plugin-demo-highlight {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .plugin-demo-highlight p {
+      font-size: 14px;
+      color: #1565c0;
+      font-weight: 500;
+    }
+
+    .plugin-demo-highlight .highlight-icon {
+      margin-right: 8px;
+    }
+
     .status-bar {
       display: flex;
       justify-content: space-between;
@@ -174,6 +211,37 @@
       border-radius: 50%;
       background-color: #4caf50;
     }
+
+    .plugin-info {
+      margin-top: 20px;
+      padding: 16px;
+      background-color: #f0f9ff;
+      border-radius: 6px;
+      border: 1px solid #b3e5fc;
+    }
+
+    .plugin-info h4 {
+      font-size: 14px;
+      color: #01579b;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .plugin-info p {
+      font-size: 13px;
+      color: #0277bd;
+      margin-bottom: 8px;
+    }
+
+    .plugin-info ul {
+      margin-left: 20px;
+      font-size: 13px;
+      color: #0277bd;
+    }
+
+    .plugin-info li {
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -184,9 +252,23 @@
     </header>
 
     <section class="demo-section">
-      <h2 class="demo-section-title">基础编辑器</h2>
+      <h2 class="demo-section-title">带插件的编辑器（字体颜色选择器）</h2>
+      <div class="plugin-demo-highlight">
+        <p><span class="highlight-icon">🎨</span> 这个编辑器已安装了 FontColorPlugin 插件。选中文字后点击工具栏末尾的 "A" 按钮来选择颜色！</p>
+      </div>
       <div class="editor-wrapper">
         <div id="editor-container"></div>
+      </div>
+
+      <div class="plugin-info">
+        <h4>📦 FontColorPlugin 功能说明</h4>
+        <p>该插件为编辑器添加了字体颜色选择功能：</p>
+        <ul>
+          <li>预设 32 种常用颜色</li>
+          <li>支持自定义颜色选择器</li>
+          <li>点击工具栏颜色按钮打开颜色面板</li>
+          <li>选中文字后点击颜色即可应用</li>
+        </ul>
       </div>
 
       <div class="controls">
@@ -208,7 +290,7 @@
       <div class="status-bar">
         <div class="status-item">
           <span class="status-dot"></span>
-          <span id="editor-status">编辑器已就绪</span>
+          <span id="editor-status">编辑器已就绪（已安装 FontColorPlugin）</span>
         </div>
         <div class="status-item">
           <span>撤销栈: <span id="undo-count">0</span></span>
@@ -220,70 +302,132 @@
     </section>
 
     <section class="demo-section">
-      <h2 class="demo-section-title">功能特性</h2>
+      <h2 class="demo-section-title">插件系统说明</h2>
+      <div class="demo-section-subtitle">
+        编辑器支持灵活的插件系统，可以通过插件扩展编辑器的功能。
+      </div>
       <div class="features-grid">
         <div class="feature-item">
-          <h4>文本格式化</h4>
-          <p>支持加粗、斜体、下划线、删除线等基础格式化</p>
+          <h4>插件安装</h4>
+          <p>支持通过 options.plugins 或 installPlugin() 动态安装插件</p>
         </div>
         <div class="feature-item">
-          <h4>列表功能</h4>
-          <p>有序列表和无序列表，支持嵌套</p>
+          <h4>动态添加按钮</h4>
+          <p>插件可以通过 addToolbarButton() 动态添加工具栏按钮</p>
         </div>
         <div class="feature-item">
-          <h4>对齐方式</h4>
-          <p>左对齐、居中、右对齐、两端对齐</p>
+          <h4>自定义命令</h4>
+          <p>插件可以通过 addCommand() 注册自定义命令</p>
         </div>
         <div class="feature-item">
-          <h4>撤销/重做</h4>
-          <p>完整的历史记录管理，支持撤销和重做</p>
+          <h4>事件监听</h4>
+          <p>支持监听 contentChange、focus、blur、selectionChange 等事件</p>
         </div>
         <div class="feature-item">
-          <h4>自定义配置</h4>
-          <p>支持占位符、初始内容、工具栏自定义</p>
+          <h4>插件卸载</h4>
+          <p>支持通过 uninstallPlugin() 动态卸载插件</p>
         </div>
         <div class="feature-item">
-          <h4>事件回调</h4>
-          <p>内容变化、聚焦、失焦等事件回调</p>
+          <h4>可复用插件</h4>
+          <p>插件可以独立开发、发布和复用，如 FontColorPlugin</p>
         </div>
       </div>
     </section>
 
     <section class="demo-section">
       <h2 class="demo-section-title">使用示例</h2>
+
       <div class="content-preview">
-        <h3>基础用法</h3>
-        <pre class="html-content">import { RichTextEditor } from 'rich-text-editor';
+        <h3>基础用法（带插件）</h3>
+        <pre class="html-content">import { RichTextEditor, FontColorPlugin } from 'rich-text-editor';
 import 'rich-text-editor/style.css';
 
+// 方式1: 构造时传入插件
 const editor = new RichTextEditor('#editor-container', {
   placeholder: '请输入内容...',
-  initialContent: '<p>Hello World!</p>',
+  plugins: [
+    new FontColorPlugin({
+      colors: ['#ff0000', '#00ff00', '#0000ff', /* ... */],
+      buttonConfig: { name: 'fontColor', icon: 'A', title: '字体颜色' }
+    })
+  ],
   onContentChange: (content) => {
     console.log('内容变化:', content);
   }
 });
 
-// API 调用
-editor.getContent();      // 获取 HTML 内容
-editor.getTextContent();  // 获取纯文本
-editor.setContent('<p>新内容</p>');
-editor.clear();           // 清空内容
-editor.undo();            // 撤销
-editor.redo();            // 重做
-editor.focus();           // 聚焦
-editor.blur();            // 失焦
-editor.destroy();         // 销毁</pre>
+// 方式2: 动态安装插件
+const colorPlugin = new FontColorPlugin();
+editor.installPlugin(colorPlugin);
+
+// 卸载插件
+editor.uninstallPlugin('FontColorPlugin');
+
+// 获取已安装的插件列表
+const plugins = editor.getPlugins();
+console.log('已安装插件:', plugins.map(p => p.name));</pre>
+      </div>
+
+      <div class="content-preview" style="margin-top: 16px;">
+        <h3>自定义插件开发示例</h3>
+        <pre class="html-content">// 自定义插件示例
+const myPlugin = {
+  name: 'MyCustomPlugin',
+  version: '1.0.0',
+  description: '这是一个自定义插件示例',
+  
+  install(editorApi) {
+    // 添加自定义按钮
+    editorApi.addToolbarButton({
+      name: 'myButton',
+      command: 'myCommand',
+      icon: '✓',
+      title: '我的插件'
+    });
+    
+    // 添加自定义命令
+    editorApi.addCommand('myCommand', {
+      execute() {
+        console.log('自定义命令被执行');
+        editorApi.executeCommand('bold');
+      },
+      undo() { /* 撤销逻辑 */ },
+      canExecute() { return true; }
+    });
+    
+    // 监听事件
+    editorApi.on('contentChange', (content) => {
+      console.log('内容变化:', content);
+    });
+  },
+  
+  destroy() {
+    // 清理逻辑
+    console.log('插件被卸载');
+  }
+};
+
+// 安装插件
+editor.installPlugin(myPlugin);</pre>
       </div>
     </section>
   </div>
 
   <script type="module">
-    import { RichTextEditor } from './src/index.ts';
+    import { RichTextEditor, FontColorPlugin, createFontColorPlugin } from './src/index.ts';
+
+    const fontColorPlugin = new FontColorPlugin({
+      buttonConfig: {
+        name: 'fontColor',
+        icon: 'A',
+        title: '字体颜色'
+      }
+    });
 
     const editor = new RichTextEditor('#editor-container', {
-      placeholder: '请在这里输入内容，试试工具栏的格式化功能...',
-      initialContent: '<p>欢迎使用 Rich Text Editor！</p><p>这是一个功能丰富的富文本编辑器，支持：</p><ul><li>文本格式化（<strong>加粗</strong>、<em>斜体</em>、<u>下划线</u>、<s>删除线</s>）</li><li>列表功能</li><li>对齐方式</li><li>撤销/重做</li></ul><p>试着选中一些文字，然后点击工具栏的按钮吧！</p>',
+      placeholder: '请在这里输入内容，选中文字后点击工具栏末尾的颜色按钮试试！',
+      initialContent: '<p>欢迎使用 Rich Text Editor！</p><p>这是一个功能丰富的富文本编辑器，现在支持 <strong style="color: #1976d2;">字体颜色选择</strong> 插件！</p><ul><li>选中一些文字</li><li>点击工具栏末尾的 "A" 按钮</li><li>选择你喜欢的颜色</li><li>查看效果变化</li></ul><p>你也可以选择自定义颜色，使用颜色选择器来获取任意颜色！</p>',
+      plugins: [fontColorPlugin],
       onContentChange: updateContentPreview,
       onFocus: () => updateStatus('编辑器已聚焦'),
       onBlur: () => updateStatus('编辑器已失焦')
@@ -296,7 +440,10 @@ editor.destroy();         // 销毁</pre>
     }
 
     function updateStatus(message) {
-      document.getElementById('editor-status').textContent = message;
+      const plugins = editor.getPlugins();
+      const pluginNames = plugins.map(p => p.name).join(', ');
+      document.getElementById('editor-status').textContent = 
+        `${message}（已安装: ${pluginNames || '无'}）`;
     }
 
     function updateStackCounts() {
@@ -316,7 +463,7 @@ editor.destroy();         // 销毁</pre>
     });
 
     document.getElementById('btn-set-content').addEventListener('click', () => {
-      editor.setContent('<h2>新设置的内容</h2><p>这是通过 <code>setContent()</code> 方法设置的内容</p><ul><li>项目 1</li><li>项目 2</li><li>项目 3</li></ul>');
+      editor.setContent('<h2>新设置的内容</h2><p>这是通过 <code>setContent()</code> 方法设置的内容</p><p>试着选中这段文字，然后点击工具栏的颜色按钮来设置字体颜色！</p>');
       updateContentPreview();
     });
 

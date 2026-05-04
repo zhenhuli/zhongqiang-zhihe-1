@@ -1,6 +1,7 @@
 import { CommandManager } from './CommandManager';
 import { SelectionManager } from './SelectionManager';
 import { Toolbar, DEFAULT_TOOLBAR_BUTTONS } from './Toolbar';
+import { PluginManager } from './PluginManager';
 import {
   BoldCommand,
   ItalicCommand,
@@ -21,17 +22,36 @@ import {
   AlignRightCommand,
   AlignJustifyCommand
 } from '../commands/AlignCommands';
-import type { EditorOptions, ToolbarButtonConfig } from '../types';
-import type { Command } from '../types';
+import {
+  HeadingCommand,
+  ParagraphCommand,
+  BlockquoteCommand,
+  CodeCommand,
+  HorizontalRuleCommand
+} from '../commands/BlockCommands';
+import {
+  RemoveFormatCommand,
+  FontColorCommand,
+  BackgroundColorCommand
+} from '../commands/StyleCommands';
+import type {
+  EditorOptions,
+  ToolbarButtonConfig,
+  Command,
+  Plugin,
+  RichTextEditorApi,
+  PluginEvent
+} from '../types';
 import { safeQueryCommandState } from '../utils/documentCommands';
 
-export class RichTextEditor {
+export class RichTextEditor implements RichTextEditorApi {
   private outerContainer: HTMLElement;
   private container: HTMLElement;
   private editableElement: HTMLElement;
   private options: EditorOptions;
   private commandManager: CommandManager;
   private selectionManager: SelectionManager;
+  private pluginManager: PluginManager;
   private toolbar: Toolbar | null = null;
   private isInitialized: boolean = false;
   private isDestroyed: boolean = false;
@@ -58,6 +78,7 @@ export class RichTextEditor {
 
     this.selectionManager = new SelectionManager(this.editableElement);
     this.commandManager = new CommandManager();
+    this.pluginManager = new PluginManager(this);
 
     this.init();
   }
@@ -105,6 +126,12 @@ export class RichTextEditor {
     this.isInitialized = true;
     this.updatePlaceholderState();
     this.updateToolbarState();
+
+    if (this.options.plugins && this.options.plugins.length > 0) {
+      this.options.plugins.forEach((plugin) => {
+        this.installPlugin(plugin);
+      });
+    }
   }
 
   private bindEvents(): void {
@@ -125,13 +152,17 @@ export class RichTextEditor {
     this.updatePlaceholderState();
     this.updateToolbarState();
 
+    const content = this.editableElement.innerHTML;
+    this.pluginManager.emit('contentChange', content);
+
     if (this.options.onContentChange) {
-      this.options.onContentChange(this.editableElement.innerHTML);
+      this.options.onContentChange(content);
     }
   }
 
   private onFocus(): void {
     this.container.classList.add('rte-focused');
+    this.pluginManager.emit('focus');
     if (this.options.onFocus) {
       this.options.onFocus();
     }
@@ -139,6 +170,7 @@ export class RichTextEditor {
 
   private onBlur(): void {
     this.container.classList.remove('rte-focused');
+    this.pluginManager.emit('blur');
     if (this.options.onBlur) {
       this.options.onBlur();
     }
@@ -153,6 +185,7 @@ export class RichTextEditor {
     const range = selection.getRangeAt(0);
     if (this.container.contains(range.commonAncestorContainer)) {
       this.updateToolbarState();
+      this.pluginManager.emit('selectionChange', this.selectionManager.saveSelection());
     }
   }
 
@@ -190,7 +223,7 @@ export class RichTextEditor {
     });
   }
 
-  private createCommand(commandName: string, _value?: string): Command | null {
+  private createCommand(commandName: string, value?: string): Command | null {
     switch (commandName) {
       case 'bold':
         return new BoldCommand(this.editableElement, this.selectionManager);
@@ -220,6 +253,48 @@ export class RichTextEditor {
         return new AlignRightCommand(this.editableElement, this.selectionManager);
       case 'justifyFull':
         return new AlignJustifyCommand(this.editableElement, this.selectionManager);
+      case 'heading':
+        return new HeadingCommand(
+          this.editableElement,
+          this.selectionManager,
+          value || 'h1'
+        );
+      case 'h1':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h1');
+      case 'h2':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h2');
+      case 'h3':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h3');
+      case 'h4':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h4');
+      case 'h5':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h5');
+      case 'h6':
+        return new HeadingCommand(this.editableElement, this.selectionManager, 'h6');
+      case 'paragraph':
+        return new ParagraphCommand(this.editableElement, this.selectionManager);
+      case 'blockquote':
+        return new BlockquoteCommand(this.editableElement, this.selectionManager);
+      case 'code':
+        return new CodeCommand(this.editableElement, this.selectionManager);
+      case 'insertHorizontalRule':
+        return new HorizontalRuleCommand(this.editableElement, this.selectionManager);
+      case 'removeFormat':
+        return new RemoveFormatCommand(this.editableElement, this.selectionManager);
+      case 'fontColor':
+      case 'foreColor':
+        return new FontColorCommand(
+          this.editableElement,
+          this.selectionManager,
+          value || '#000000'
+        );
+      case 'backgroundColor':
+      case 'hiliteColor':
+        return new BackgroundColorCommand(
+          this.editableElement,
+          this.selectionManager,
+          value || '#ffff00'
+        );
       case 'undo':
         return {
           execute: () => this.commandManager.undo(),
@@ -233,6 +308,9 @@ export class RichTextEditor {
           canExecute: () => this.commandManager.canRedo()
         };
       default:
+        if (this.pluginManager.hasCommand(commandName)) {
+          return this.pluginManager.getCommand(commandName) || null;
+        }
         return null;
     }
   }
@@ -240,15 +318,25 @@ export class RichTextEditor {
   executeCommand(commandName: string, value?: string): void {
     if (this.isDestroyed) return;
 
+    this.pluginManager.emit('beforeCommand', commandName, value);
+
     if (commandName === 'undo') {
       this.commandManager.undo();
       this.updateToolbarState();
+      this.pluginManager.emit('afterCommand', commandName, value);
       return;
     }
 
     if (commandName === 'redo') {
       this.commandManager.redo();
       this.updateToolbarState();
+      this.pluginManager.emit('afterCommand', commandName, value);
+      return;
+    }
+
+    if (this.pluginManager.hasCommand(commandName)) {
+      this.pluginManager.executeCustomCommand(commandName);
+      this.pluginManager.emit('afterCommand', commandName, value);
       return;
     }
 
@@ -258,6 +346,8 @@ export class RichTextEditor {
       this.updateToolbarState();
       this.onInput();
     }
+
+    this.pluginManager.emit('afterCommand', commandName, value);
   }
 
   getContent(): string {
@@ -274,6 +364,8 @@ export class RichTextEditor {
     this.updatePlaceholderState();
     this.commandManager.clear();
     this.updateToolbarState();
+
+    this.pluginManager.emit('contentChange', content);
 
     if (this.options.onContentChange) {
       this.options.onContentChange(content);
@@ -327,9 +419,44 @@ export class RichTextEditor {
     return this.toolbar;
   }
 
+  addToolbarButton(config: ToolbarButtonConfig): void {
+    if (this.toolbar) {
+      this.toolbar.addButton(config);
+    }
+  }
+
+  addCommand(name: string, command: Command): void {
+    this.pluginManager.addCommand(name, command);
+  }
+
+  on(event: PluginEvent, callback: (...args: unknown[]) => void): void {
+    this.pluginManager.on(event, callback);
+  }
+
+  off(event: PluginEvent, callback: (...args: unknown[]) => void): void {
+    this.pluginManager.off(event, callback);
+  }
+
+  installPlugin(plugin: Plugin): void {
+    this.pluginManager.install(plugin);
+  }
+
+  uninstallPlugin(pluginName: string): void {
+    this.pluginManager.uninstall(pluginName);
+  }
+
+  getPlugins(): Plugin[] {
+    return this.pluginManager.getPlugins();
+  }
+
+  getPlugin(name: string): Plugin | undefined {
+    return this.pluginManager.getPlugin(name);
+  }
+
   destroy(): void {
     if (this.isDestroyed) return;
 
+    this.pluginManager.destroy();
     this.unbindEvents();
 
     if (this.toolbar) {

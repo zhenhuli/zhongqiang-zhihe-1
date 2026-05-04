@@ -5,6 +5,7 @@ export interface EditorOptions {
     onContentChange?: (content: string) => void;
     onFocus?: () => void;
     onBlur?: () => void;
+    plugins?: Plugin[];
 }
 export interface ToolbarConfig {
     buttons?: ToolbarButton[];
@@ -39,3 +40,26 @@ export interface ToolbarButtonConfig {
     icon: string;
     title: string;
 }
+export interface Plugin {
+    name: string;
+    version: string;
+    description?: string;
+    install(editor: RichTextEditorApi): void;
+    destroy?(): void;
+}
+export interface RichTextEditorApi {
+    getContent(): string;
+    setContent(content: string): void;
+    getTextContent(): string;
+    focus(): void;
+    blur(): void;
+    clear(): void;
+    executeCommand(command: string, value?: string): void;
+    getEditableElement(): HTMLElement;
+    getContainerElement(): HTMLElement;
+    addToolbarButton(config: ToolbarButtonConfig): void;
+    addCommand(name: string, command: Command): void;
+    on(event: string, callback: (...args: unknown[]) => void): void;
+    off(event: string, callback: (...args: unknown[]) => void): void;
+}
+export type PluginEvent = 'contentChange' | 'focus' | 'blur' | 'selectionChange' | 'beforeCommand' | 'afterCommand';

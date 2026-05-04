@@ -9,18 +9,33 @@ export interface ToolbarOptions {
 }
 
 export const DEFAULT_TOOLBAR_BUTTONS: ToolbarButtonConfig[] = [
+  { name: 'paragraph', command: 'paragraph', icon: 'P', title: '段落' },
+  { name: 'h1', command: 'h1', icon: 'H1', title: '标题 1' },
+  { name: 'h2', command: 'h2', icon: 'H2', title: '标题 2' },
+  { name: 'h3', command: 'h3', icon: 'H3', title: '标题 3' },
+  { name: 'h4', command: 'h4', icon: 'H4', title: '标题 4' },
+  { name: 'h5', command: 'h5', icon: 'H5', title: '标题 5' },
+  { name: 'h6', command: 'h6', icon: 'H6', title: '标题 6' },
+  { name: 'separator1', command: 'separator', icon: '|', title: '' },
   { name: 'bold', command: 'bold', icon: 'B', title: '加粗' },
   { name: 'italic', command: 'italic', icon: 'I', title: '斜体' },
   { name: 'underline', command: 'underline', icon: 'U', title: '下划线' },
   { name: 'strikeThrough', command: 'strikeThrough', icon: 'S', title: '删除线' },
-  { name: 'separator1', command: 'separator', icon: '|', title: '' },
+  { name: 'separator2', command: 'separator', icon: '|', title: '' },
   { name: 'alignLeft', command: 'justifyLeft', icon: '≪', title: '左对齐' },
   { name: 'alignCenter', command: 'justifyCenter', icon: '≫', title: '居中' },
   { name: 'alignRight', command: 'justifyRight', icon: '≫', title: '右对齐' },
-  { name: 'separator2', command: 'separator', icon: '|', title: '' },
+  { name: 'separator3', command: 'separator', icon: '|', title: '' },
   { name: 'orderedList', command: 'insertOrderedList', icon: '1.', title: '有序列表' },
   { name: 'unorderedList', command: 'insertUnorderedList', icon: '•', title: '无序列表' },
-  { name: 'separator3', command: 'separator', icon: '|', title: '' },
+  { name: 'indent', command: 'indent', icon: '→', title: '增加缩进' },
+  { name: 'outdent', command: 'outdent', icon: '←', title: '减少缩进' },
+  { name: 'separator4', command: 'separator', icon: '|', title: '' },
+  { name: 'blockquote', command: 'blockquote', icon: '"', title: '引用' },
+  { name: 'code', command: 'code', icon: '</>', title: '代码块' },
+  { name: 'horizontalRule', command: 'insertHorizontalRule', icon: '—', title: '水平线' },
+  { name: 'removeFormat', command: 'removeFormat', icon: '✕', title: '清除格式' },
+  { name: 'separator5', command: 'separator', icon: '|', title: '' },
   { name: 'undo', command: 'undo', icon: '↶', title: '撤销' },
   { name: 'redo', command: 'redo', icon: '↷', title: '重做' }
 ];
@@ -99,6 +114,36 @@ export class Toolbar {
     if (button) {
       button.disabled = disabled;
     }
+  }
+
+  addButton(config: ToolbarButtonConfig): void {
+    if (config.command === 'separator') {
+      const separator = document.createElement('span');
+      separator.className = 'rte-toolbar-separator';
+      this.element.appendChild(separator);
+      return;
+    }
+
+    if (this.buttons.has(config.name)) {
+      console.warn(`Button "${config.name}" already exists in toolbar`);
+      return;
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rte-toolbar-button';
+    button.dataset.command = config.command;
+    button.dataset.name = config.name;
+    button.setAttribute('title', config.title);
+    button.setAttribute('aria-label', config.title);
+    button.innerHTML = config.icon;
+
+    button.addEventListener('click', () => {
+      this.handleButtonClick(config.command);
+    });
+
+    this.element.appendChild(button);
+    this.buttons.set(config.name, button);
   }
 
   getElement(): HTMLElement {
