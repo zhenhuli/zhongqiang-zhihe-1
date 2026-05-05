@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1a1a2e;
+  --foreground: #eaeaea;
+  --card-bg: #16213e;
+  --accent: #e94560;
+  --accent-light: #ff6b8a;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --text-secondary: #a0aec0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .card-gradient {
+    background: linear-gradient(135deg, var(--card-bg) 0%, #1a1a2e 100%);
+  }
+  
+  .btn-glow {
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+  }
+  
+  .safe-area-inset {
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
