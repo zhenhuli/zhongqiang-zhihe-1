@@ -1,0 +1,178 @@
+{
+  "rooms": [
+    {
+      "id": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+      "name": "ttt",
+      "type": "group",
+      "creatorId": "83d30c86-9135-42ab-8969-765fcb903ecd",
+      "adminIds": [
+        "83d30c86-9135-42ab-8969-765fcb903ecd"
+      ],
+      "userIds": [],
+      "createdAt": 1777942101898,
+      "announcement": null
+    },
+    {
+      "id": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+      "name": "测试分享房间",
+      "type": "group",
+      "creatorId": "e200f938-09ad-4eb0-9d23-79be98492f61",
+      "adminIds": [
+        "e200f938-09ad-4eb0-9d23-79be98492f61"
+      ],
+      "userIds": [],
+      "createdAt": 1777942467066,
+      "announcement": null
+    }
+  ],
+  "messages": {
+    "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614": [
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "欢迎来到 ttt！",
+        "type": "system",
+        "id": "f460eea8-be16-452c-81fd-3f5c17d27803",
+        "timestamp": 1777942101900,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "你好 离开了房间",
+        "type": "system",
+        "id": "5e978634-ff49-4078-a226-5bdf09c0bbd4",
+        "timestamp": 1777942125668,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "你好 进入了房间",
+        "type": "system",
+        "id": "42124fab-08d9-40a9-9c78-10a3b55e2422",
+        "timestamp": 1777942129128,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "你好 离开了房间",
+        "type": "system",
+        "id": "0a28d8ff-a82c-49cf-b810-1a0a9dbb544b",
+        "timestamp": 1777942138148,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "你好 进入了房间",
+        "type": "system",
+        "id": "9ab36b8c-7389-4abe-ad28-5aa4ddd4a0eb",
+        "timestamp": 1777942139065,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "5a147c9d-d7e2-44e4-8ff4-2ecf9d5e5614",
+        "userId": "system",
+        "nickname": "System",
+        "content": "你好 离开了房间",
+        "type": "system",
+        "id": "f0072ffc-e9c6-4fc0-a333-ecd6236d2f49",
+        "timestamp": 1777942146921,
+        "readBy": [
+          "system"
+        ]
+      }
+    ],
+    "0da17136-3b17-4ca3-9681-70bdddb879b2": [
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "欢迎来到 测试分享房间！",
+        "type": "system",
+        "id": "ed7e44cd-c85e-48d3-adf2-f31f8c3a6eee",
+        "timestamp": 1777942467073,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "测试用户1 离开了房间",
+        "type": "system",
+        "id": "0baa5393-5979-4921-97ae-6f4b2764eecd",
+        "timestamp": 1777942488904,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "测试用户1 进入了房间",
+        "type": "system",
+        "id": "7cb8636b-9633-4f96-bc7a-50070408cc43",
+        "timestamp": 1777942817110,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "测试用户1 离开了房间",
+        "type": "system",
+        "id": "fea266ad-0377-4572-91ec-f66152d3e458",
+        "timestamp": 1777942822426,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "测试用户1 进入了房间",
+        "type": "system",
+        "id": "cd5c414c-23a6-4c35-861e-8f8677ffdf5c",
+        "timestamp": 1777942828000,
+        "readBy": [
+          "system"
+        ]
+      },
+      {
+        "roomId": "0da17136-3b17-4ca3-9681-70bdddb879b2",
+        "userId": "system",
+        "nickname": "System",
+        "content": "测试用户1 离开了房间",
+        "type": "system",
+        "id": "2f169d68-83bc-42c0-ba64-e6f6fb55b560",
+        "timestamp": 1777942830125,
+        "readBy": [
+          "system"
+        ]
+      }
+    ]
+  }
+}

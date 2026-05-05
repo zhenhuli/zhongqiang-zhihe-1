@@ -30,6 +30,11 @@ yarn-error.log*
 
 # vercel
 .vercel
+.history
+.next
+node_modules
+/node_modules/
+node_modules/
 
 # typescript
 *.tsbuildinfo
